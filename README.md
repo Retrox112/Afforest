@@ -34,11 +34,5 @@ the create page, only works on phone, but accessible through the inspect element
 ![alt text](<screenies/Screenshot 2026-11-04 11.36.37 PM.png>)
 this is just the supabase page with the database, which is just a table with all the info, which records all the stuff, so if you wanna delete a post you made just give me the id and i can do that
 
-known issues:
-the page dosent remove metadata from images, which i oughta figure out
-the freehand draw dosent seem to be drawing live and only shows up after ending draw,
-the blogfeed goes from oldest to newest which is not the best thingwhich i also ought to fix, 
-fixing freehand draw renders the pin radius non functional and viceversa, i gotta look into that and/or just ignore it
-
 future improvements:
 i think i might go ahead and give the ablity to make accounts and stuff with options to post anonymously or with acc id, with ablity to create clubs cause that might be fun and serve as a good feature for gardening groups, or non-profit afforestation groups to keep track of how many trees they planted and leaderboards. thats gonna take a lot more js learning cause i dont wanna rely on ai too much. 

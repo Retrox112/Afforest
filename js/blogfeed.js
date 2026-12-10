@@ -6,17 +6,18 @@ let feedTrees = [];
 let hasMoreTrees = false;
 let loadingMoreTrees = false;
 
-function sortNewestFirst(trees) {
+function sortForFeed(trees) {
   return [...trees].sort((a, b) => {
-    const timeDifference = Date.parse(b.created_at) - Date.parse(a.created_at);
-    if (Number.isFinite(timeDifference) && timeDifference !== 0) return timeDifference;
+    const aIsDemo = String(a.id).startsWith('demo_');
+    const bIsDemo = String(b.id).startsWith('demo_');
+    if (aIsDemo !== bIsDemo) return aIsDemo ? 1 : -1;
     return String(b.id).localeCompare(String(a.id));
   });
 }
 
 export async function loadInitialBlogFeed() {
   try {
-    feedTrees = sortNewestFirst(await loadBlogTrees(0, PAGE_SIZE));
+    feedTrees = sortForFeed(await loadBlogTrees(0, PAGE_SIZE));
     renderBlogFeed();
   } catch (err) {
     console.error('Failed to load blog feed:', err);
@@ -31,7 +32,7 @@ export async function loadMoreBlogTrees() {
 
   try {
     const nextTrees = await loadBlogTrees(feedTrees.length, PAGE_SIZE);
-    feedTrees = [...feedTrees, ...sortNewestFirst(nextTrees)];
+    feedTrees = [...feedTrees, ...sortForFeed(nextTrees)];
   } catch (err) {
     console.error('Failed to load more blog entries:', err);
     showToast('Unable to load more tree entries.', true);

@@ -64,7 +64,7 @@ import {homePinsGroup} from './mapsinit.js';
   export async function loadBlogTrees(offset, limit) {
     const query = new URLSearchParams({
       select: 'id,lat,lng,type,age,certainty,created_at,logs',
-      order: 'created_at.desc,id.desc',
+      order: 'id.desc',
       offset: String(offset),
       limit: String(limit)
     });

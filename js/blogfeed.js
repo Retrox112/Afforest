@@ -1,13 +1,58 @@
 import {showToast} from './toast.js';
-import {treeDB, CERTAINTY_MAP} from './db.js';
+import {loadBlogTrees, treeDB, CERTAINTY_MAP} from './db.js';
 
-//blogfeed
-   export function renderBlogFeed() {
-      const feedContainer = document.getElementById('blogFeedList');
-      if (!feedContainer) return;
+const PAGE_SIZE = 5;
+let feedTrees = [];
+let hasMoreTrees = false;
+let loadingMoreTrees = false;
 
-      if (treeDB.length === 0) {
-        feedContainer.innerHTML = `
+function sortNewestFirst(trees) {
+  return [...trees].sort((a, b) => {
+    const timeDifference = Date.parse(b.created_at) - Date.parse(a.created_at);
+    if (Number.isFinite(timeDifference) && timeDifference !== 0) return timeDifference;
+    return String(b.id).localeCompare(String(a.id));
+  });
+}
+
+export async function loadInitialBlogFeed() {
+  try {
+    feedTrees = sortNewestFirst(await loadBlogTrees(0, PAGE_SIZE));
+    renderBlogFeed();
+  } catch (err) {
+    console.error('Failed to load blog feed:', err);
+    showToast('Unable to load the tree feed.', true);
+  }
+}
+
+export async function loadMoreBlogTrees() {
+  if (loadingMoreTrees || !hasMoreTrees) return;
+  loadingMoreTrees = true;
+  renderBlogFeed();
+
+  try {
+    const nextTrees = await loadBlogTrees(feedTrees.length, PAGE_SIZE);
+    feedTrees = [...feedTrees, ...sortNewestFirst(nextTrees)];
+  } catch (err) {
+    console.error('Failed to load more blog entries:', err);
+    showToast('Unable to load more tree entries.', true);
+  } finally {
+    loadingMoreTrees = false;
+    renderBlogFeed();
+  }
+}
+
+export function addTreeToBlogFeed(tree) {
+  feedTrees = [tree, ...feedTrees.filter(item => item.id !== tree.id)];
+  renderBlogFeed();
+}
+
+export function renderBlogFeed() {
+  const feedContainer = document.getElementById('blogFeedList');
+  if (!feedContainer) return;
+  hasMoreTrees = feedTrees.length < treeDB.length;
+
+  if (feedTrees.length === 0) {
+    feedContainer.innerHTML = `
           <div class="bg-navy-900 border border-navy-800/80 rounded-2xl p-8 text-center space-y-3">
             <div class="w-12 h-12 rounded-full bg-forest-800/30 text-forest-400 flex items-center justify-center mx-auto">
               <i class="fa-solid fa-tree text-2xl"></i>
@@ -16,16 +61,17 @@ import {treeDB, CERTAINTY_MAP} from './db.js';
             <p class="text-xs text-slate-400 max-w-sm mx-auto">The database is currently empty. Tap the record button on a mobile device to log your first tree observation!</p>
           </div>
         `;
-        return;
-      }
+    return;
+  }
 
-      feedContainer.innerHTML = treeDB.map(tree => {
-        const latestLog = tree.logs.length > 0? tree.logs[tree.logs.length - 1] : null;
-        const photoUrl = latestLog ? latestLog.photo : 'https://placehold.co/600x400/0a1128/52b788?text=Tree+Observation';
-        const logCount = tree.logs ? tree.logs.length : 1;
-        const certaintyText = CERTAINTY_MAP[tree.certainty] || 'Unknown';
+  feedContainer.innerHTML = feedTrees.map(tree => {
+    const logs = Array.isArray(tree.logs) ? tree.logs : [];
+    const latestLog = logs[0] || null;
+    const photoUrl = latestLog ? latestLog.photo : 'https://placehold.co/600x400/0a1128/52b788?text=Tree+Observation';
+    const logCount = logs.length || 1;
+    const certaintyText = CERTAINTY_MAP[tree.certainty] || 'Unknown';
 
-        return `
+    return `
           <div class="bg-navy-900 border border-navy-800 rounded-3xl overflow-hidden shadow-xl hover:border-navy-700 transition space-y-3">
             <div class="relative h-56 md:h-64 w-full bg-navy-950">
               <img src="${photoUrl}" alt="${tree.type || 'Tree'}" class="w-full h-full object-cover">
@@ -61,5 +107,14 @@ import {treeDB, CERTAINTY_MAP} from './db.js';
             </div>
           </div>
         `;
-      }).join('');
-    }
+  }).join('') + (hasMoreTrees ? `
+    <div class="flex justify-center pt-2">
+      <button id="blogLoadMoreBtn" ${loadingMoreTrees ? 'disabled' : ''} class="bg-navy-800 hover:bg-navy-700 disabled:opacity-60 text-slate-200 px-5 py-2.5 rounded-xl text-xs font-semibold border border-navy-700 transition">
+        ${loadingMoreTrees ? 'Loading…' : 'Load More'}
+      </button>
+    </div>
+  ` : '');
+
+  const loadMoreButton = document.getElementById('blogLoadMoreBtn');
+  if (loadMoreButton) loadMoreButton.addEventListener('click', loadMoreBlogTrees);
+}

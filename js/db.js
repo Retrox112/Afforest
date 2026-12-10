@@ -1,5 +1,4 @@
 import {showToast} from './toast.js';
-import {renderBlogFeed} from './blogfeed.js';
 import {refreshMapHeatmaps} from './mapsinit.js';
 import {homePinsGroup} from './mapsinit.js';
 
@@ -33,27 +32,54 @@ import {homePinsGroup} from './mapsinit.js';
 
   treeDB = [];
 
+  async function fetchTrees(query) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/trees?${query}`, {
+      method: 'GET',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+      }
+    });
+
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    return response.json();
+  }
+
   export async function loadDatabase() {
     try {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/trees?select=*&order=created_at.desc`, {
-        method: 'GET',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-        }
+      const query = new URLSearchParams({
+        select: 'id,lat,lng,type,age,certainty',
+        order: 'created_at.desc,id.desc'
       });
-
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
-      const data = await response.json();
+      const data = await fetchTrees(query.toString());
       treeDB = data || [];
       updateTreeCounters();
-      renderBlogFeed();
       refreshMapHeatmaps();
     } catch (err) {
       console.error('Failed to load trees from cloud:', err);
       showToast("Cloud database offline.", true);
     }
+  }
+
+  export async function loadBlogTrees(offset, limit) {
+    const query = new URLSearchParams({
+      select: 'id,lat,lng,type,age,certainty,created_at,logs',
+      order: 'created_at.desc,id.desc',
+      offset: String(offset),
+      limit: String(limit)
+    });
+    return fetchTrees(query.toString());
+  }
+
+  export async function loadTreeDetails(treeId) {
+    const query = new URLSearchParams({
+      select: '*',
+      id: `eq.${treeId}`,
+      limit: '1'
+    });
+    const rows = await fetchTrees(query.toString());
+    if (!rows.length) throw new Error(`Tree ${treeId} was not found`);
+    return rows[0];
   }
 
   export async function saveTreeToCloud(newTree) {

@@ -12,7 +12,6 @@ ive only released the android ver. but feel free to fork this repo and use PWABu
 Ai disclosure: ai was used to make the initial base application and was used to make complex bits of code such as map rendering and used in refactoring.
 
 keyfeatures include the analytics map allowing you to analyze tree data in a specific area, pretty neat huh?
-and the blog post, where you can see logged trees, i currently older to newer, which i must fix, nonetheless, its a neat way to view the entries made. 
 if you tap on the tree markers on the map you will see a small popup in which you can view details and also open the full detail view.
 the tech i used is leaflet for the maps, and fa-icons for just about all the icons, i.e all the assets except the icon. 
 using a supabase database table to store all the stuff, i made the key and url public so you can access it, wether your own program to read and analyze data, or smh like that
@@ -38,6 +37,8 @@ this is just the supabase page with the database, which is just a table with all
 known issues:
 the page dosent remove metadata from images, which i oughta figure out
 the freehand draw dosent seem to be drawing live and only shows up after ending draw,
+the blogfeed goes from oldest to newest which is not the best thingwhich i also ought to fix, 
+fixing freehand draw renders the pin radius non functional and viceversa, i gotta look into that and/or just ignore it
 
 future improvements:
 i think i might go ahead and give the ablity to make accounts and stuff with options to post anonymously or with acc id, with ablity to create clubs cause that might be fun and serve as a good feature for gardening groups, or non-profit afforestation groups to keep track of how many trees they planted and leaderboards. thats gonna take a lot more js learning cause i dont wanna rely on ai too much. 

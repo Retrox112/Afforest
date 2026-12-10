@@ -1,7 +1,7 @@
 
 import { showToast } from './toast.js';
 import { loadDatabase } from './db.js';
-import { renderBlogFeed } from './blogfeed.js';
+import { loadInitialBlogFeed, renderBlogFeed } from './blogfeed.js';
 import { initMaps} from './mapsinit.js';
 import { setAnalyticsMode, updateRadius, clearFreehandDraw } from './bigahhanalytics.js';
 import { navigateTo } from './nav.js';
@@ -11,6 +11,7 @@ import {closeDetailModal} from './bigahhcreatepost.js';
 import { updateTreeCounters } from './db.js';
 import { acquireGPSLocation } from './bigahhcreatepost.js';
 import {setupAnalyticsMap} from './mapsinit.js';
+import {setupLoginModal} from './login.js';
 
 window.handleTreeSubmit = handleTreeSubmit;
 window.updateCertaintyUI = updateCertaintyUI;
@@ -55,16 +56,13 @@ if (getGPSBtn) getGPSBtn.addEventListener('click', () => acquireGPSLocation());
 
 showToast.showToast = showToast;
 
-window.addEventListener('DOMContentLoaded', async () => {
+window.addEventListener('DOMContentLoaded', () => {
   detectDevice();
-  await loadDatabase();
-  setTimeout(() => {
-    initMaps();
-    updateTreeCounters();
-    renderBlogFeed();
-    setupAnalyticsMap();
-    updateCertaintyUI(1);
-  }, 50);
+  initMaps();
+  setupAnalyticsMap();
+  setupLoginModal();
+  updateCertaintyUI(1);
+  Promise.all([loadDatabase(), loadInitialBlogFeed()]).then(renderBlogFeed);
 });
 
 function detectDevice() {

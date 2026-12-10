@@ -1,13 +1,11 @@
 import {treeDB} from './db.js';
 import {homeMap, interactiveMap, analyticsMap} from './mapsinit.js';
-import {setupAnalyticsMap} from './mapsinit.js';
-import {pinMarker} from './mapsinit.js';
+import {pinMarker, radiusCircle} from './mapsinit.js';
 import {analyticsVars} from './analatycvars.js';
 import {calculateDistanceMeters} from './dist.js';
 
 //analvars dec
 let analyticsMode = analyticsVars.analyticsMode;
-let radiusCircle = analyticsVars.radiusCircle;
 let drawnPolygon = analyticsVars.drawnPolygon;
 let drawnPoints = analyticsVars.drawnPoints;
 let isDrawing = analyticsVars.isDrawing;
@@ -20,6 +18,7 @@ const DARK_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/
 
 export function setAnalyticsMode(mode) {
   analyticsMode = mode;
+  analyticsVars.analyticsMode = mode;
   const pinBtn = document.getElementById('modePinBtn');
   const drawBtn = document.getElementById('modeDrawBtn');
   const radCtrl = document.getElementById('radiusControl');
@@ -56,8 +55,8 @@ export function setAnalyticsMode(mode) {
 export function updateRadius(kmVal) {
   const radiusValEl = document.getElementById('radiusVal');
   if (radiusValEl) radiusValEl.innerText = kmVal;
-  if (radiusCircle) {
-    radiusCircle.setRadius(kmVal * 1000);
+  if (analyticsVars.radiusCircle) {
+    analyticsVars.radiusCircle.setRadius(kmVal * 1000);
     runAnalyticsQuery();
   }
 }
@@ -71,24 +70,25 @@ export function setupFreehandCanvas() {
   canvasCtx = currentCanvas.getContext('2d');
 
   function resizeCanvas() {
-    const rect = currentCanvas.parentElement.getBoundingClientRect();
+    const rect = currentCanvas.getBoundingClientRect();
     currentCanvas.width = rect.width;
     currentCanvas.height = rect.height;
   }
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
+  const resizeObserver = new ResizeObserver(resizeCanvas);
+  resizeObserver.observe(currentCanvas.parentElement);
 
-  currentCanvas.addEventListener('mousedown', startDraw);
-  currentCanvas.addEventListener('mousemove', drawMove);
-  window.addEventListener('mouseup', endDraw);
-
-  currentCanvas.addEventListener('touchstart', startDraw, { passive: false });
-  currentCanvas.addEventListener('touchmove', drawMove, { passive: false });
-  window.addEventListener('touchend', endDraw);
+  currentCanvas.addEventListener('pointerdown', startDraw);
+  currentCanvas.addEventListener('pointermove', drawMove);
+  currentCanvas.addEventListener('pointerup', endDraw);
+  currentCanvas.addEventListener('pointercancel', endDraw);
 }
 
 function startDraw(e) {
   if (analyticsMode !== 'draw' || !canvasCtx) return;
+  if (e.cancelable) e.preventDefault();
+  currentCanvas.setPointerCapture(e.pointerId);
   clearFreehandDraw();
   isDrawing = true;
   drawnPoints = [];
@@ -110,15 +110,11 @@ function drawMove(e) {
   canvasCtx.strokeStyle = '#52b788';
   canvasCtx.lineWidth = 4;
   canvasCtx.shadowColor = '#52b788';
-  canvasCtx.shadowBlur = null;
-  canvasCtx.fillStyle = 'rgba(82, 183, 136, 0.35)';
-  
+  canvasCtx.shadowBlur = 8;
   canvasCtx.moveTo(drawnPoints[0].x, drawnPoints[0].y);
   for (let i = 1; i < drawnPoints.length; i++) {
     canvasCtx.lineTo(drawnPoints[i].x, drawnPoints[i].y);
   }
-  canvasCtx.closePath();
-  canvasCtx.fill();
   canvasCtx.stroke();
 }
 
@@ -128,7 +124,12 @@ function endDraw() {
   canvasCtx.clearRect(0, 0, currentCanvas.width, currentCanvas.height);
 
   if (drawnPoints.length > 2 && analyticsMap) {
-    const latLngs = drawnPoints.map(p => analyticsMap.containerPointToLatLng(L.point(p.x, p.y)));
+    const canvasRect = currentCanvas.getBoundingClientRect();
+    const mapRect = analyticsMap.getContainer().getBoundingClientRect();
+    const latLngs = drawnPoints.map(p => analyticsMap.containerPointToLatLng(L.point(
+      canvasRect.left + p.x - mapRect.left,
+      canvasRect.top + p.y - mapRect.top
+    )));
     if (drawnPolygon) analyticsMap.removeLayer(drawnPolygon);
     drawnPolygon = L.polygon(latLngs, {
       color: '#52b788',
@@ -142,9 +143,7 @@ function endDraw() {
 
 function getCanvasPos(e) {
   const rect = currentCanvas.getBoundingClientRect();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-  return { x: clientX - rect.left, y: clientY - rect.top };
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
 }
 
 export function clearFreehandDraw() {
@@ -172,9 +171,9 @@ export function isPointInPolygon(point, vs) {
 export function runAnalyticsQuery() {
   let filtered = [];
 
-  if (analyticsMode === 'pin' && pinMarker && radiusCircle) {
+  if (analyticsMode === 'pin' && pinMarker && analyticsVars.radiusCircle) {
     const center = pinMarker.getLatLng();
-    const radiusMeters = radiusCircle.getRadius();
+    const radiusMeters = analyticsVars.radiusCircle.getRadius();
     filtered = treeDB.filter(t => calculateDistanceMeters(center.lat, center.lng, t.lat, t.lng) <= radiusMeters);
   } else if (analyticsMode === 'draw' && drawnPolygon) {
     const polyCoords = drawnPolygon.getLatLngs()[0].map(ll => [ll.lat, ll.lng]);

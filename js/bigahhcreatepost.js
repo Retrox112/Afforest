@@ -1,7 +1,7 @@
     import {showToast} from './toast.js';
-    import {CERTAINTY_MAP, treeDB} from './db.js';
+    import {CERTAINTY_MAP, treeDB, loadTreeDetails} from './db.js';
     import {refreshMapHeatmaps} from './mapsinit.js';
-    import {renderBlogFeed} from './blogfeed.js';
+    import {addTreeToBlogFeed} from './blogfeed.js';
     import {updateTreeCounters, saveTreeToCloud} from './db.js';
     
     // create post, cam
@@ -153,7 +153,7 @@
           type: treeType,
           age: treeAge,
           certainty: certainty,
-          created_at: new Date().toISOString() + timezoneOffset(),
+          created_at: new Date().toISOString(),
           logs: [{
             photo: currentPhotoBase64,
             timestamp: new Date().toISOString(),
@@ -163,7 +163,7 @@
         treeDB.unshift(newTree);
         showToast("New tree observation published successfully!");
       refreshMapHeatmaps();
-      renderBlogFeed();
+        addTreeToBlogFeed(newTree);
       closeCreateModal();
       updateTreeCounters();
       saveTreeToCloud(newTree);
@@ -176,16 +176,27 @@
       return `${sign}${hours}:${minutes}`;
     };
     //tree detail
-    export function openTreeDetail(treeId) {
-      const tree = treeDB.find(t => t.id === treeId);
+    export async function openTreeDetail(treeId) {
+      let tree = treeDB.find(t => t.id === treeId);
       if (!tree) return;
+
+      if (!Array.isArray(tree.logs)) {
+        try {
+          tree = await loadTreeDetails(treeId);
+        } catch (err) {
+          console.error('Failed to load tree details:', err);
+          showToast('Unable to load this tree’s history.', true);
+          return;
+        }
+      }
 
       const title = document.getElementById('modalTreeTitle');
       const body = document.getElementById('modalTreeBody');
 
       title.innerHTML = `<i class="fa-solid fa-tree text-forest-400"></i> ${tree.type || 'Unknown Species'}`;
 
-      const logsHtml = tree.logs.map((log, idx) => `
+      const logs = Array.isArray(tree.logs) ? tree.logs : [];
+      const logsHtml = logs.map((log, idx) => `
         <div class="bg-navy-950 p-3 rounded-2xl border border-navy-800 space-y-2">
           <img src="${log.photo}" class="w-full h-40 object-cover rounded-xl" alt="Log Photo ${idx + 1}">
           <div class="flex items-center justify-between text-[11px] text-slate-400">
@@ -208,7 +219,7 @@
         </div>
 
         <div class="space-y-2">
-          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Photo History Log (${tree.logs.length})</h4>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Photo History Log (${logs.length})</h4>
           <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
             ${logsHtml}
           </div>

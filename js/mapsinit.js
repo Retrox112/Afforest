@@ -3,17 +3,11 @@ import {treeDB} from './db.js';
 import {setupFreehandCanvas, runAnalyticsQuery} from './bigahhanalytics.js';
 import {analyticsVars} from './analatycvars.js';
 
-let analyticsMode = analyticsVars.analyticsMode;
-let radiusCircle = analyticsVars.radiusCircle;
-let drawnPolygon = analyticsVars.drawnPolygon;
-let drawnPoints = analyticsVars.drawnPoints;
-let isDrawing = analyticsVars.isDrawing;
-let chartSpeciesInst = analyticsVars.chartSpeciesInst;
-let chartAgesInst = analyticsVars.chartAgesInst;
 //maps
     export let homeMap, interactiveMap, analyticsMap;
     export let homePinsGroup, interactivePinsGroup, analyticsPinsGroup;
     export let pinMarker = null;
+    export let radiusCircle = null;
 
     pinMarker = null;
 
@@ -65,6 +59,7 @@ let chartAgesInst = analyticsVars.chartAgesInst;
         fillOpacity: 0.2,
         zIndex: 500
       }).addTo(analyticsMap);
+      analyticsVars.radiusCircle = radiusCircle;
     
       pinMarker.on('drag', function(e) {
         const latlng = e.target.getLatLng();
@@ -73,7 +68,7 @@ let chartAgesInst = analyticsVars.chartAgesInst;
       });
     
       analyticsMap.on('click', function(e) {
-        if (analyticsMode === 'pin') {
+        if (analyticsVars.analyticsMode === 'pin') {
           pinMarker.setLatLng(e.latlng);
           radiusCircle.setLatLng(e.latlng);
           runAnalyticsQuery();

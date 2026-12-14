@@ -1,4 +1,6 @@
 # Afforest
+PLEASE READ ai-disclosure-for-embassy-reviewer.md
+
 Afforest is a web wrapper based app that i created as a little passion project.
 at times, the code demanded blood sweat and tears but nonetheless, its a pretty good, although a little buggy application.
 

@@ -4,6 +4,14 @@
       -webkit-user-select: none;
     }
 
+    main > include-html {
+      display: contents;
+    }
+
+    .page-content {
+      min-height: 0;
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;

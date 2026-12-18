@@ -22,42 +22,46 @@ window.setAnalyticsMode = setAnalyticsMode;
 window.updateRadius = updateRadius;
 window.clearFreehandDraw = clearFreehandDraw;
 
-document.querySelectorAll('#closeModalBtn, #cancelModalBtn, #closecreatemodal').forEach(btn => {
-  btn.addEventListener('click', closeCreateModal);
-});
-const closeDetailBtn = document.getElementById('closeDetailModalBtn');
-if (closeDetailBtn) {
-  closeDetailBtn.addEventListener('click', closeDetailModal);
+function bindAppControls() {
+  document.querySelectorAll('#closeModalBtn, #cancelModalBtn, #closecreatemodal').forEach(btn => {
+    btn.addEventListener('click', closeCreateModal);
+  });
+  const closeDetailBtn = document.getElementById('closeDetailModalBtn');
+  if (closeDetailBtn) {
+    closeDetailBtn.addEventListener('click', closeDetailModal);
+  }
+
+  const headerHomeBtn = document.getElementById('headerHomeBtn');
+  const homeMapBtn = document.getElementById('homeMapBtn');
+  const homePostBtn = document.getElementById('homePostBtn');
+  const blogPostBtn = document.getElementById('blogPostBtn');
+  const centerNavPostBtn = document.getElementById('nav-post');
+
+  const mapNav = document.getElementById('nav-map');
+  const homeNav = document.getElementById('nav-home');
+  const blogNav = document.getElementById('nav-blog');
+  const analyticsNav = document.getElementById('nav-analytics');
+  const getGPSBtn = document.getElementById('getgps');
+
+  if (headerHomeBtn) headerHomeBtn.addEventListener('click', () => navigateTo('home'));
+  if (homeNav) homeNav.addEventListener('click', () => navigateTo('home'));
+  if (homeMapBtn) homeMapBtn.addEventListener('click', () => navigateTo('map'));
+  if (mapNav) mapNav.addEventListener('click', () => navigateTo('map'));
+  if (blogNav) blogNav.addEventListener('click', () => navigateTo('blog'));
+  if (analyticsNav) analyticsNav.addEventListener('click', () => navigateTo('analytics'));
+
+  if (homePostBtn) homePostBtn.addEventListener('click', () => openCreateModal());
+  if (blogPostBtn) blogPostBtn.addEventListener('click', () => openCreateModal());
+  if (centerNavPostBtn) centerNavPostBtn.addEventListener('click', () => openCreateModal());
+
+  if (getGPSBtn) getGPSBtn.addEventListener('click', () => acquireGPSLocation());
 }
-
-const headerHomeBtn = document.getElementById('headerHomeBtn');
-const homeMapBtn = document.getElementById('homeMapBtn');
-const homePostBtn = document.getElementById('homePostBtn');
-const blogPostBtn = document.getElementById('blogPostBtn');
-const centerNavPostBtn = document.getElementById('nav-post');
-
-const mapNav = document.getElementById('nav-map');
-const homeNav = document.getElementById('nav-home');
-const blogNav = document.getElementById('nav-blog');
-const analyticsNav = document.getElementById('nav-analytics');
-const getGPSBtn = document.getElementById('getgps');
-
-if (headerHomeBtn) headerHomeBtn.addEventListener('click', () => navigateTo('home'));
-if (homeNav) homeNav.addEventListener('click', () => navigateTo('home'));
-if (homeMapBtn) homeMapBtn.addEventListener('click', () => navigateTo('map'));
-if (mapNav) mapNav.addEventListener('click', () => navigateTo('map'));
-if (blogNav) blogNav.addEventListener('click', () => navigateTo('blog'));
-if (analyticsNav) analyticsNav.addEventListener('click', () => navigateTo('analytics'));
-
-if (homePostBtn) homePostBtn.addEventListener('click', () => openCreateModal());
-if (blogPostBtn) blogPostBtn.addEventListener('click', () => openCreateModal());
-if (centerNavPostBtn) centerNavPostBtn.addEventListener('click', () => openCreateModal());
-
-if (getGPSBtn) getGPSBtn.addEventListener('click', () => acquireGPSLocation());
 
 showToast.showToast = showToast;
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+  await IncludeHtml.ready();
+  bindAppControls();
   detectDevice();
   initMaps();
   setupAnalyticsMap();

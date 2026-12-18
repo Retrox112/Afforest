@@ -11,7 +11,7 @@ its a simple app, hope you enjoy using it.
 
 ive only released the android ver. but feel free to fork this repo and use PWABuilder to generate an ios installer, this is opensource with no need for attribution.
 
-Ai disclosure: ai was used to make the initial base application and was used to make complex bits of code such as map rendering and used in refactoring.
+Ai disclosure: the very first frontend was made by ai, which i am currently in the process of changing it and desloppifying it, and it is probs desloppified when you are viewing it. some complex logic in js that i couldnt make was made by ai and the messy code of mine was refactored by ai. mainly just to make it neater and easier to read, and i had to use github-copilot to fix code i could not get working.
 
 keyfeatures include the analytics map allowing you to analyze tree data in a specific area, pretty neat huh?
 if you tap on the tree markers on the map you will see a small popup in which you can view details and also open the full detail view.

@@ -54,8 +54,8 @@ import {analyticsVars} from './analatycvars.js';
       pinMarker = L.marker([20, 0], { draggable: true }).addTo(analyticsMap);
       radiusCircle = L.circle([20, 0], {
         radius: 100000,
-        color: '#52b788',
-        fillColor: '#52b788',
+        color: '#9aba70',
+        fillColor: '#9aba70',
         fillOpacity: 0.2,
         zIndex: 500
       }).addTo(analyticsMap);

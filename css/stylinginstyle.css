@@ -17,24 +17,24 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0a1128;
+      background: #1c261c;
     }
     ::-webkit-scrollbar-thumb {
-      background: #273459;
+      background: #3e513b;
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #52b788;
+      background: #9aba70;
     }
 
     .leaflet-container {
-      background-color: #070b19 !important;
+      background-color: #141a15 !important;
       font-family: 'Inter', sans-serif;
     }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: #1c2541 !important;
-      color: #f8fafc !important;
-      border: 1px solid #273459;
+      background: #29372a !important;
+      color: #f4f1e8 !important;
+      border: 1px solid #3e513b;
       border-radius: 0.75rem;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
     }
@@ -44,10 +44,10 @@
     }
 
     .glow-forest {
-      box-shadow: 0 0 20px rgba(82, 183, 136, 0.35);
+      box-shadow: 0 0 20px rgba(154, 186, 112, 0.36);
     }
     .glow-cyan {
-      box-shadow: 0 0 20px rgba(0, 180, 216, 0.35);
+      box-shadow: 0 0 20px rgba(226, 188, 104, 0.34);
     }
 
     #freehandCanvas {

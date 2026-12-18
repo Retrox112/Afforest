@@ -68,7 +68,7 @@ export function renderBlogFeed() {
   feedContainer.innerHTML = feedTrees.map(tree => {
     const logs = Array.isArray(tree.logs) ? tree.logs : [];
     const latestLog = logs[0] || null;
-    const photoUrl = latestLog ? latestLog.photo : 'https://placehold.co/600x400/0a1128/52b788?text=Tree+Observation';
+    const photoUrl = latestLog ? latestLog.photo : 'https://placehold.co/600x400/1c261c/9aba70?text=Tree+Observation';
     const logCount = logs.length || 1;
     const certaintyText = CERTAINTY_MAP[tree.certainty] || 'Unknown';
 

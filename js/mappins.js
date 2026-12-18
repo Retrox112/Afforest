@@ -10,7 +10,7 @@ import {treeDB} from './db.js';
 
       const dotIcon = L.divIcon({
         className: 'custom-tree-dot',
-        html: `<div style="width: 8px; height: 8px; background-color: #52b788; border-radius: 100%; border: 2px solid #ffffff; box-shadow: 0 0 10px #52b788; z-index: 100;"></div>`,
+        html: `<div style="width: 8px; height: 8px; background-color: #9aba70; border-radius: 100%; border: 2px solid #f4f1e8; box-shadow: 0 0 8px rgba(154, 186, 112, 0.9); z-index: 100;"></div>`,
         iconSize: [12, 12],
         iconAnchor: [6, 6]
       });

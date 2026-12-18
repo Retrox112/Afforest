@@ -107,9 +107,9 @@ function drawMove(e) {
   if (drawnPoints.length < 2) return;
 
   canvasCtx.beginPath();
-  canvasCtx.strokeStyle = '#52b788';
+  canvasCtx.strokeStyle = '#9aba70';
   canvasCtx.lineWidth = 4;
-  canvasCtx.shadowColor = '#52b788';
+  canvasCtx.shadowColor = '#9aba70';
   canvasCtx.shadowBlur = 8;
   canvasCtx.moveTo(drawnPoints[0].x, drawnPoints[0].y);
   for (let i = 1; i < drawnPoints.length; i++) {
@@ -132,8 +132,8 @@ function endDraw() {
     )));
     if (drawnPolygon) analyticsMap.removeLayer(drawnPolygon);
     drawnPolygon = L.polygon(latLngs, {
-      color: '#52b788',
-      fillColor: '#52b788',
+      color: '#9aba70',
+      fillColor: '#9aba70',
       fillOpacity: 0.4,
       weight: 3.5
     }).addTo(analyticsMap);
@@ -232,7 +232,7 @@ export function renderAnalyticsCharts(speciesMap, speciesAgeMap) {
         datasets: [{
           label: 'Tree Count',
           data: counts.length > 0 ? counts : [0],
-          backgroundColor: '#52b788',
+          backgroundColor: '#9aba70',
           borderRadius: 8
         }]
       },
@@ -241,8 +241,8 @@ export function renderAnalyticsCharts(speciesMap, speciesAgeMap) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#94a3b8', font: { size: 10 } } },
-          y: { ticks: { color: '#94a3b8', font: { size: 10 } }, beginAtZero: true }
+          x: { ticks: { color: '#a7a99a', font: { size: 10 } } },
+          y: { ticks: { color: '#a7a99a', font: { size: 10 } }, beginAtZero: true }
         }
       }
     });
@@ -259,7 +259,7 @@ export function renderAnalyticsCharts(speciesMap, speciesAgeMap) {
         datasets: [{
           label: 'Mean Age (yrs)',
           data: meanAges.length > 0 ? meanAges : [0],
-          backgroundColor: '#00b4d8',
+          backgroundColor: '#e2bc68',
           borderRadius: 8
         }]
       },
@@ -268,8 +268,8 @@ export function renderAnalyticsCharts(speciesMap, speciesAgeMap) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#94a3b8', font: { size: 10 } } },
-          y: { ticks: { color: '#94a3b8', font: { size: 10 } }, beginAtZero: true }
+          x: { ticks: { color: '#a7a99a', font: { size: 10 } } },
+          y: { ticks: { color: '#a7a99a', font: { size: 10 } }, beginAtZero: true }
         }
       }
     });

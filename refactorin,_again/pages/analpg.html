@@ -1,0 +1,103 @@
+<!--analpg-->
+    <section id="page-analytics" class="page-content h-full hidden overflow-y-auto p-4 md:p-6 bg-navy-950">
+      <div class="max-w-5xl mx-auto space-y-6 pb-24">
+        <div>
+          <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie text-forest-400"></i> Spatial Data Retrieval & Analytics
+          </h2>
+          <p class="text-xs text-slate-400">Drop a pin radius or freehand draw a geographic region to compute tree counts, species breakdown, and mean age.</p>
+        </div>
+
+        <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex bg-navy-950 p-1 rounded-xl border border-navy-800">
+              <button id="modePinBtn" onclick="setAnalyticsMode('pin')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-forest-600 text-white transition flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-dot"></i> Pin & Radius
+              </button>
+              <button id="modeDrawBtn" onclick="setAnalyticsMode('draw')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-draw-polygon"></i> Freehand Polygon
+              </button>
+            </div>
+
+            <div id="radiusControl" class="flex items-center gap-3">
+              <label class="text-xs font-medium text-slate-300">Radius: <span id="radiusVal" class="text-forest-400 font-bold">10</span> km</label>
+              <input type="range" id="radiusRange" min="1" max="500" value="10" oninput="updateRadius(this.value)" class="w-28 md:w-40 accent-forest-500 cursor-pointer">
+            </div>
+
+            <div id="drawControl" class="hidden flex items-center gap-2">
+              <span class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-hand-pointer"></i> Touch / Click and drag on map to draw area
+              </span>
+              <button onclick="clearFreehandDraw()" class="px-2.5 py-1 bg-navy-800 hover:bg-navy-700 text-slate-300 text-xs rounded-lg border border-navy-700">
+                Clear Draw
+              </button>
+            </div>
+          </div>
+
+          <div class="relative w-full h-72 md:h-80 rounded-xl overflow-hidden border border-navy-700/60">
+            <div id="analyticsMap" class="w-full h-full z-0"></div>
+            <canvas id="freehandCanvas" class="hidden"></canvas>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Filtered Trees</span>
+              <div class="w-8 h-8 rounded-lg bg-forest-800/40 text-forest-400 flex items-center justify-center">
+                <i class="fa-solid fa-tree"></i>
+              </div>
+            </div>
+            <div id="statAreaCount" class="text-3xl font-extrabold text-slate-100 my-2">0</div>
+            <p class="text-[11px] text-slate-400">Total trees identified inside selection</p>
+          </div>
+
+          <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Mean Tree Age</span>
+              <div class="w-8 h-8 rounded-lg bg-cyanacc/20 text-cyanacc flex items-center justify-center">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </div>
+            </div>
+            <div id="statMeanAge" class="text-3xl font-extrabold text-cyanacc my-2">0 yrs</div>
+            <p class="text-[11px] text-slate-400">Calculated average age across specified zone</p>
+          </div>
+
+          <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Unique Species</span>
+              <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                <i class="fa-solid fa-leaf"></i>
+              </div>
+            </div>
+            <div id="statSpeciesCount" class="text-3xl font-extrabold text-purple-300 my-2">0</div>
+            <p class="text-[11px] text-slate-400">Distinct tree types logged in area</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4">
+            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">Tree Types Distribution</h3>
+            <div class="relative h-56 w-full">
+              <canvas id="chartSpecies"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4">
+            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">Average Age by Tree Type</h3>
+            <div class="relative h-56 w-full">
+              <canvas id="chartAges"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-slate-200 mb-3 flex items-center justify-between">
+            <span>Trees in Selected Region</span>
+            <span id="filteredListBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-navy-800 text-forest-400">0 Items</span>
+          </h3>
+          <div id="analyticsTreeList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+          </div>
+        </div>
+      </div>
+    </section>

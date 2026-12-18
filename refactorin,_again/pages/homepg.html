@@ -1,0 +1,76 @@
+
+    <!--homepg -->
+    <section id="page-home" class="page-content h-full overflow-y-auto relative active">
+      <div class="max-w-4xl mx-auto px-4 py-6 space-y-8 pb-28">
+
+        <div class="bg-navy-900/90 border border-navy-700/80 p-6 md:p-8 rounded-3xl shadow-2xl text-center glow-forest">
+          <div class="inline-flex items-center justify-center p-3 bg-forest-800/50 rounded-2xl mb-3 text-forest-400">
+            <i class="fa-solid fa-earth-americas text-3xl"></i>
+          </div>
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Global Tree Registry</p>
+          <div id="homeTotalTrees" class="text-5xl md:text-6xl font-extrabold text-slate-100 my-2 tracking-tight">0</div>
+          <p class="text-xs md:text-sm text-slate-400 max-w-md mx-auto mb-6">Trees recorded & validated anonymously around the globe</p>
+          
+          <div class="flex flex-wrap gap-3 max-w-sm mx-auto justify-center">
+            <button id="homeMapBtn" class="flex-1 min-w-[120px] bg-navy-800 hover:bg-navy-700 text-slate-200 py-3 rounded-xl text-xs font-semibold border border-navy-700 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-map-location-dot text-cyanacc text-sm"></i> Full Map
+            </button>
+            <button id="homePostBtn" class="flex-1 min-w-[140px] bg-gradient-to-r from-forest-600 to-forest-500 hover:from-forest-500 hover:to-forest-400 text-white py-3 rounded-xl text-xs font-bold transition shadow-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-camera text-sm"></i> Record Tree
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-earth-americas text-forest-400"></i> Global Canopy Map
+            </h3>
+          </div>
+          <div class="w-full h-80 md:h-96 rounded-3xl overflow-hidden border border-navy-800 shadow-xl relative">
+            <div id="homeHeatmap" class="w-full h-full z-0"></div>
+          </div>
+        </div>
+        
+        <div class="bg-navy-900 border border-navy-800/90 rounded-3xl p-6 md:p-8 shadow-xl space-y-4">
+          <div class="flex items-center gap-3 border-b border-navy-800 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-forest-800/40 text-forest-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-100">About Afforest</h3>
+              <p class="text-xs text-slate-400">Anonymous & Decentralized Tree Mapping</p>
+            </div>
+          </div>
+          
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Afforest</strong> is a community platform designed to log, track, and monitor the growth of trees worldwide. Whether it's an ancient oak in an old forest or a sapling planted today in an urban neighborhood, Afforest lets anyone document nature with ease.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+            <div class="bg-navy-950 p-3.5 rounded-2xl border border-navy-800/60">
+              <i class="fa-solid fa-draw-polygon text-purple-400 mb-2 text-base"></i>
+              <h4 class="text-xs font-bold text-slate-200 mb-1">Spatial Tools</h4>
+              <p class="text-[11px] text-slate-400">Draw custom polygon areas to analyze species distribution & mean ages.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-navy-900/60 border border-navy-800/60 rounded-2xl p-5 shadow-lg text-center space-y-3">
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-code text-cyanacc"></i> Attributions
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <span><i class="fa-solid fa-map text-emerald-400 mr-1"></i> OpenStreetMap & Esri Dark Tiles</span>
+            <span><i class="fa-solid fa-layer-group text-blue-400 mr-1"></i> Leaflet.js</span>
+            <span><i class="fa-solid fa-chart-simple text-amber-400 mr-1"></i> Chart.js Data Engine</span>
+            <span><i class="fa-solid fa-icons text-purple-400 mr-1"></i> Font Awesome Icons</span>
+            <span><i class="fa-solid fa-database text-cyanacc mr-1"></i> Supabase Cloud Database</span>
+            <span><i class="fa-solid fa-code text-slate-400 mr-1"></i> TailwindCSS</span>
+            <span><i class="fa-solid fa-mobile-alt text-rose-400 mr-1"></i> PWA Builder</span>
+            <span><i class="fa-solid fa-cloud text-cyanacc mr-1"></i> Cloudflare</span>
+            <span><i class="fa-brands fa-github text-slate-400 mr-1"></i> GitHub</span>
+          </div>
+        </div>
+
+      </div>
+    </section>

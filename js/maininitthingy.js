@@ -12,6 +12,7 @@ import { updateTreeCounters } from './db.js';
 import { acquireGPSLocation } from './bigahhcreatepost.js';
 import {setupAnalyticsMap} from './mapsinit.js';
 import {setupLoginModal} from './login.js';
+import {IncludeHtml} from './addhtmlsplfun.js';
 
 window.handleTreeSubmit = handleTreeSubmit;
 window.updateCertaintyUI = updateCertaintyUI;

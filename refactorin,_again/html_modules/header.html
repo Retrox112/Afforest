@@ -1,0 +1,31 @@
+  <header class="bg-navy-900/90 backdrop-blurmd border-b border-navy-800 sticky top-0 z-50 px-4 py-3 flex items-center justify-between shadow-lg">
+    <div class="flex items-center space-x-3 cursor-pointer" id="headerHomeBtn">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-forest-700 via-forest-500 to-cyanacc flex items-center justify-center shadow-md">
+        <i class="fa-solid fa-tree text-white text-xl"></i>
+      </div>
+      <div>
+        <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-300 via-forest-400 to-cyanacc bg-clip-text text-transparent">
+          Afforest
+        </h1>
+        <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Global Tree Registry</p>
+      </div>
+    </div>
+
+    <div class="flex items-center hidden space-x-2 bg-navy-800/80 px-3 py-1.5 rounded-full border border-navy-700 cursor-pointer hover:bg-navy-700 transition">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-forest-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-forest-500"></span>
+      </span>
+      <span class="text-xs text-slate-300 font-medium">Logged:</span>
+      <span id="headerTreeCount" class="text-xs font-bold text-forest-300">0</span>
+    </div>
+
+
+      <button id="loginBtn" class="bg-navy-800 hover:bg-navy-700 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-user"></i> Login
+      </button>
+      <button id="logoutBtn" class="hidden bg-navy-800 hover:bg-navy-700 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+
+  </header>

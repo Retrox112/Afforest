@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../pages/**/*.html";
+@source "../html_modules/**/*.html";
+@source "../js/**/*.js";
+
+@theme {
+  --color-navy-950: #141a15;
+  --color-navy-900: #1c261c;
+  --color-navy-800: #29372a;
+  --color-navy-700: #3e513b;
+  --color-navy-600: #586c4d;
+
+  --color-forest-500: #9aba70;
+  --color-forest-400: #bad492;
+  --color-forest-300: #d4e6b7;
+  --color-forest-600: #779454;
+  --color-forest-700: #5d7742;
+  --color-forest-800: #435934;
+
+  --color-cyanacc: #e2bc68;
+  --color-copper: #d18a60;
+}

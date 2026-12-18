@@ -19,6 +19,7 @@ export class IncludeHtml extends HTMLElement {
       this.innerHTML = await res.text();
     } catch (err) {
       console.error('include-html failed:', err);
+      return;
     } finally {
       IncludeHtml.pending.delete(this);
       if (IncludeHtml.pending.size === 0) {

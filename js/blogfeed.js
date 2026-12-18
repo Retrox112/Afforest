@@ -66,18 +66,16 @@ export function renderBlogFeed() {
   }
 
   feedContainer.innerHTML = feedTrees.map(tree => {
-    const logs = Array.isArray(tree.logs) ? tree.logs : [];
-    const latestLog = logs[0] || null;
+    const latestLog = tree.latest_log || null;
     const photoUrl = latestLog ? latestLog.photo : 'https://placehold.co/600x400/1c261c/9aba70?text=Tree+Observation';
-    const logCount = logs.length || 1;
     const certaintyText = CERTAINTY_MAP[tree.certainty] || 'Unknown';
 
     return `
           <div class="bg-navy-900 border border-navy-800 rounded-3xl overflow-hidden shadow-xl hover:border-navy-700 transition space-y-3">
             <div class="relative h-56 md:h-64 w-full bg-navy-950">
-              <img src="${photoUrl}" alt="${tree.type || 'Tree'}" class="w-full h-full object-cover">
+              <img src="${photoUrl}" alt="${tree.type || 'Tree'}" loading="lazy" decoding="async" class="w-full h-full object-cover">
               <div class="absolute top-3 right-3 bg-navy-950/80 backdrop-blur-md px-3 py-1 rounded-full border border-navy-700 text-[11px] font-semibold text-slate-200 flex items-center gap-1.5">
-                <i class="fa-solid fa-camera text-forest-400"></i> ${logCount} Log${logCount > 1 ? 's' : ''}
+                <i class="fa-solid fa-camera text-forest-400"></i> Latest Photo
               </div>
               <div class="absolute bottom-3 left-3 bg-navy-950/80 backdrop-blur-md px-3 py-1 rounded-full border border-navy-700 text-[11px] font-semibold text-forest-300">
                 ${certaintyText}

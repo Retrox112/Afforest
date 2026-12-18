@@ -4,7 +4,7 @@ import { loadDatabase } from './db.js';
 import { loadInitialBlogFeed, renderBlogFeed } from './blogfeed.js';
 import { initMaps} from './mapsinit.js';
 import { setAnalyticsMode, updateRadius, clearFreehandDraw } from './bigahhanalytics.js';
-import { navigateTo } from './nav.js';
+import { navigateTo, initializeNavigation } from './nav.js';
 import {handleTreeSubmit, updateCertaintyUI, handlePhotoSelect, openTreeDetail, timezoneOffset} from './bigahhcreatepost.js';
 import {closeCreateModal, openCreateModal} from './bigahhcreatepost.js';
 import {closeDetailModal} from './bigahhcreatepost.js';
@@ -62,6 +62,7 @@ showToast.showToast = showToast;
 window.addEventListener('DOMContentLoaded', async () => {
   await IncludeHtml.ready();
   bindAppControls();
+  initializeNavigation();
   detectDevice();
   initMaps();
   setupAnalyticsMap();

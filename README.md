@@ -34,7 +34,7 @@ the database api keys have row level protection so anyone can insert and read bu
 the analytics page, the most funtional page, allows you to gather geographic data on trees, like if you wanna know how many trees are in ur area, what types and all that stuff, check this out.
 ![alt text](<screenies/Screenshot_20261218_231016.png>)
 the create page, only works on phone, but accessible through the inspect element phone switch button, idk how to fix that but imma look into that.
-![alt text](<screenies/Screenshot 2026-11-04 11.36.37 PM.png>)
+![alt text](<screenies/Screenshot_20261227_162109.png>)
 this is just the supabase page with the database, which is just a table with all the info, which records all the stuff, so if you wanna delete a post you made just give me the id and i can do that
 
 future improvements:

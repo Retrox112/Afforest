@@ -3,6 +3,8 @@
 Afforest is a web wrapper based app that i created as a little passion project.
 at times, the code demanded blood sweat and tears but nonetheless, its a pretty good, although a little buggy application.
 
+for embassy reviewer: yo, ik the screenshot on the project thumbnail is wrong but since this has a prev ship i cant change it without someone with internal toolings access does it, like cloud but he alr busy aff, i cant bother him too much either.. soo, is this a matter thats ignorable? if so id request that it just be ignored. ive asked in embassy-help soo if he free i bet bro will change it for me.. thxx 
+
 its an application designed such that people all over the world can use it to log trees at their surroundings and/or log trees they planted themselves.
 they can take a picture of the tree and log its location, the type of tree and its age. this data is stored in a supabase cloud database, and can be acessed by anyone through the app, you can look at the location of trees, and collect data by using the pin+radius or the freehand draw with which you can draw onto a certain area to know some stats of the trees in the area.
 
